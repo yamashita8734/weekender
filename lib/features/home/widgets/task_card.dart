@@ -99,21 +99,28 @@ class TaskCard extends StatelessWidget {
   }
 
   Widget _buildCheckbox() {
+    final isDisabled = onToggle == null;
+    
     return Container(
       width: AppConstants.checkboxSize,
       height: AppConstants.checkboxSize,
       decoration: BoxDecoration(
-        color: task.isCompleted ? AppColors.success : Colors.transparent,
+        color: task.isCompleted 
+            ? (isDisabled ? AppColors.disabled : AppColors.success)
+            : Colors.transparent,
         borderRadius: BorderRadius.circular(AppConstants.checkboxRadius),
         border: task.isCompleted
             ? null
-            : Border.all(color: AppColors.secondary, width: 2),
+            : Border.all(
+                color: isDisabled ? AppColors.disabled : AppColors.secondary,
+                width: 2,
+              ),
       ),
       child: task.isCompleted
-          ? const Icon(
+          ? Icon(
               Icons.check,
               size: 14,
-              color: Colors.white,
+              color: isDisabled ? AppColors.textSecondary : Colors.white,
             )
           : null,
     );

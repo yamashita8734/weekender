@@ -78,9 +78,7 @@ class HomeScreen extends ConsumerWidget {
                 child: TaskCard(
                   task: task,
                   onTap: () => _navigateToTaskEdit(context, task.id),
-                  onToggle: () {
-                    ref.read(homeProvider.notifier).toggleTaskCompletion(task.id);
-                  },
+                  onToggle: null, // 平日はチェック不可
                   showMemo: false,
                 ),
               )),
