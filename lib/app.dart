@@ -10,7 +10,6 @@ import 'features/stock/stock_screen.dart';
 import 'features/stock/stock_provider.dart';
 import 'features/history/history_screen.dart';
 import 'features/settings/settings_screen.dart';
-import 'features/task/task_edit_screen.dart';
 import 'shared/widgets/bottom_nav.dart';
 import 'shared/widgets/app_text_field.dart';
 
@@ -62,32 +61,17 @@ class MainScreen extends ConsumerWidget {
 
   /// FABを構築
   Widget? _buildFAB(BuildContext context, WidgetRef ref, NavTab currentTab) {
-    // ホームとストック画面でのみFABを表示
-    if (currentTab != NavTab.home && currentTab != NavTab.stock) {
+    // ストック画面でのみFABを表示（ホーム画面はEmptyTaskPromptにボタンがある）
+    if (currentTab != NavTab.stock) {
       return null;
     }
 
     return FloatingActionButton(
       onPressed: () {
-        _onFABPressed(context, ref, currentTab);
+        _showAddStockDialog(context, ref);
       },
       child: const Icon(Icons.add, size: 26),
     );
-  }
-
-  /// FABタップ時の処理
-  void _onFABPressed(BuildContext context, WidgetRef ref, NavTab currentTab) {
-    if (currentTab == NavTab.home) {
-      // タスク追加画面へ遷移
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => const TaskEditScreen(),
-        ),
-      );
-    } else if (currentTab == NavTab.stock) {
-      // ストック追加ダイアログを表示
-      _showAddStockDialog(context, ref);
-    }
   }
 
   /// ストック追加ダイアログを表示

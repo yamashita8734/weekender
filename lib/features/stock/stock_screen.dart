@@ -54,7 +54,7 @@ class StockScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'タップで今週末に追加',
+          'タップで今週末に追加 / 左スワイプで削除',
           style: AppTextStyles.label,
         ),
         const SizedBox(height: 16),

@@ -83,6 +83,7 @@ class _TaskEditScreenState extends ConsumerState<TaskEditScreen> {
                       hintText: '週末にやりたいことを入力',
                       autofocus: !isEditing,
                       textInputAction: TextInputAction.next,
+                      onChanged: (_) => setState(() {}),
                     ),
                     const SizedBox(height: 20),
 

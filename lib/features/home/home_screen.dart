@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../shared/widgets/app_text_field.dart';
 import '../task/task_edit_screen.dart';
 import '../review/review_modal.dart';
+import '../stock/stock_provider.dart';
 import 'home_provider.dart';
 import 'widgets/countdown_section.dart';
 import 'widgets/progress_section.dart';
@@ -98,6 +100,7 @@ class HomeScreen extends ConsumerWidget {
               ref.read(homeProvider.notifier).addTaskFromStock(stock);
             }
           },
+          onAddPressed: () => _showAddStockDialog(context, ref),
         ),
       ],
     );
@@ -219,5 +222,54 @@ class HomeScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// ストック追加ダイアログを表示
+  Future<void> _showAddStockDialog(BuildContext context, WidgetRef ref) async {
+    final controller = TextEditingController();
+
+    final result = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppConstants.sectionRadius),
+        ),
+        title: Text('アイデアを追加', style: AppTextStyles.heading),
+        content: AppTextField(
+          controller: controller,
+          hintText: 'いつかやりたいこと',
+          autofocus: true,
+          onSubmitted: (value) {
+            if (value.trim().isNotEmpty) {
+              Navigator.pop(context, value.trim());
+            }
+          },
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(
+              'キャンセル',
+              style: AppTextStyles.textButton.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              if (controller.text.trim().isNotEmpty) {
+                Navigator.pop(context, controller.text.trim());
+              }
+            },
+            child: Text('追加', style: AppTextStyles.textButton),
+          ),
+        ],
+      ),
+    );
+
+    if (result != null) {
+      await ref.read(stockProvider.notifier).addStock(result);
+      ref.read(homeProvider.notifier).refresh();
+    }
   }
 }
